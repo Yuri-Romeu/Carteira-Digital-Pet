@@ -20,7 +20,8 @@
         "foregroundImage": "./assets/logoSemFundo.png",
         "backgroundColor": "#317A4C"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "package": "com.yuri25.carteiradigitalpets"
     },
     "web": {
       "favicon": "./assets/logo.png"

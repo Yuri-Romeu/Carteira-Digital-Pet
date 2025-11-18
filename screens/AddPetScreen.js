@@ -17,6 +17,7 @@ import { Picker } from '@react-native-picker/picker';
 import * as ImagePicker from 'expo-image-picker';
 import { addPet } from '../utils/storage';
 import calculateAge from '../utils/calculateAge';
+import cachorro from '../assets/bulldog-1047518_1280.jpg';
 
 export default function AddPetScreen({ navigation }) {
      const [name, setName] = useState('');
@@ -72,7 +73,7 @@ export default function AddPetScreen({ navigation }) {
                birthDate: birthDate ? birthDate.toISOString() : null,
                weight: Number(weight),
                foodGrams: Number(food),
-               image: image || 'https://i.imgur.com/YlDq9rD.png',
+               image: image || cachorro,
                vaccines: [],
                meds: [],
                reminders: [],
@@ -120,10 +121,15 @@ export default function AddPetScreen({ navigation }) {
                <Text style={styles.label}>Espécie</Text>
 
                <View style={styles.pickerWrap}>
-                    <Picker selectedValue={species} onValueChange={v => setSpecies(v)}>
-                         <Picker.Item label="Cachorro" value="Cachorro" />
-                         <Picker.Item label="Gato" value="Gato" />
-                         <Picker.Item label="Outro" value="Outro" />
+                    <Picker
+                         dropdownIconColor="#000"
+                         style={{ color: '#000' }}
+                         selectedValue={species}
+                         onValueChange={v => setSpecies(v)}
+                    >
+                         <Picker.Item label="Cachorro" value="Cachorro" style={{ color: '#000' }} />
+                         <Picker.Item label="Gato" value="Gato" style={{ color: '#000' }} />
+                         <Picker.Item label="Outro" value="Outro" style={{ color: '#000' }} />
                     </Picker>
                </View>
 
@@ -149,9 +155,19 @@ export default function AddPetScreen({ navigation }) {
                <Text style={styles.label}>Peso (kg)</Text>
 
                <View style={styles.pickerWrap}>
-                    <Picker selectedValue={weight} onValueChange={v => setWeight(v)}>
+                    <Picker
+                         dropdownIconColor="#000"
+                         style={{ color: '#000' }}
+                         selectedValue={weight}
+                         onValueChange={v => setWeight(v)}
+                    >
                          {Array.from({ length: 80 }).map((_, i) => (
-                              <Picker.Item key={i} label={`${i + 1} kg`} value={`${i + 1}`} />
+                              <Picker.Item
+                                   key={i}
+                                   label={`${i + 1} kg`}
+                                   value={`${i + 1}`}
+                                   style={{ color: '#000' }}
+                              />
                          ))}
                     </Picker>
                </View>
@@ -159,10 +175,22 @@ export default function AddPetScreen({ navigation }) {
                <Text style={styles.label}>Ração (g/dia)</Text>
 
                <View style={styles.pickerWrap}>
-                    <Picker selectedValue={food} onValueChange={v => setFood(v)}>
+                    <Picker
+                         dropdownIconColor="#000"
+                         style={{ color: '#000' }}
+                         selectedValue={food}
+                         onValueChange={v => setFood(v)}
+                    >
                          {Array.from({ length: 20 }).map((_, i) => {
                               const g = (i + 1) * 50;
-                              return <Picker.Item key={g} label={`${g} g`} value={`${g}`} />;
+                              return (
+                                   <Picker.Item
+                                        key={g}
+                                        label={`${g} g`}
+                                        value={`${g}`}
+                                        style={{ color: '#000' }}
+                                   />
+                              );
                          })}
                     </Picker>
                </View>
@@ -212,6 +240,7 @@ const styles = StyleSheet.create({
           backgroundColor: '#fff',
           padding: 12,
           borderRadius: 10,
+          color: '#000',
      },
 
      pickerWrap: {
